@@ -2,25 +2,35 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean executando = true;
 
-        Scanner scanner=new Scanner(System.in);
-        System.out.println();
+        System.out.println("Bem-vindo ao simulador bancário!");
 
-        System.out.println("Bem vindo ao simulador bancário!");
+        while (executando) {
+            System.out.println("\nEscolha uma opção do menu:");
+            System.out.println("[1] Saldo");
+            System.out.println("[2] Depositar");
+            System.out.println("[3] Sacar");
+            System.out.println("[4] Sair");
+            System.out.print("Opção: ");
 
-        switch (scanner.nextLine().trim()){
+        String opcao = scanner.nextLine().trim();
 
-            case "1" -> System.out.println();
-            case "2" -> System.out.println();
-            case "3" -> System.out.println();
-            case "4" -> System.out.println();
+        switch (opcao) {
+            case "1" -> System.out.println("Consultar Saldo");
+            case "2" -> System.out.println("Depósito");
+            case "3" -> System.out.println("Saque");
+            case "4" -> {
+                System.out.println("Saindo do simulador...");
+                executando = false;
+              }
+              default -> System.out.println("Opção inválida! Digite 1, 2, 3 ou 4.");
+           }
         }
         scanner.close();
     }
 }
-
-
-
 
 
 
