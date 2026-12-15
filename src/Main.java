@@ -8,9 +8,21 @@ public class Main {
 
         System.out.println("Bem-vindo ao simulador bancário!");
 
-        BigDecimal saldo = BigDecimal.ZERO;
+        ContaBancaria conta = null;
 
-        System.out.printf("Saldo atual: R$ %.2f%n", saldo);
+        while (conta == null) {
+
+            System.out.print("Digite o nome do titular: ");
+            String titular = scanner.nextLine();
+
+            try {
+                conta = new ContaBancaria(titular);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Erro: " + e.getMessage());
+            }
+        }
+        System.out.println("Titular: " + conta.getTitular());
+        System.out.printf("Saldo atual: R$ %.2f%n", conta.getSaldo());
 
         while (executando) {
             exibirMenu();
@@ -19,11 +31,11 @@ public class Main {
 
             switch (opcao) {
                 case "1" -> {
-                    System.out.printf("Saldo atual: R$ %.2f%n", saldo);
+                    System.out.printf("Saldo atual: R$ %.2f%n", conta.getSaldo());
                 }
-                case "2" -> saldo = realizarDeposito(scanner, saldo);
+                case "2" -> realizarDeposito(scanner, conta);
 
-                case "3" -> saldo = realizarSaque(scanner, saldo);
+                case "3" -> realizarSaque(scanner, conta);
 
                 case "4" -> {
                     System.out.println("Saindo do simulador...");
@@ -59,39 +71,33 @@ public class Main {
         }
     }
 
-    private static BigDecimal realizarDeposito(Scanner scanner, BigDecimal saldo) {
+    private static void realizarDeposito(Scanner scanner, ContaBancaria conta) {
 
         BigDecimal valorDeposito = lerValor(scanner, "Digite o valor do depósito: ");
 
         if (valorDeposito == null) {
-            return saldo;
+            return;
         }
-        if (valorDeposito.compareTo(BigDecimal.ZERO) > 0) {
-            saldo = saldo.add(valorDeposito);
-            System.out.printf("Saldo atual: R$ %.2f%n", saldo);
-        } else {
-            System.out.println("Valor do depósito precisa ser maior que zero (0)");
+        try {
+            conta.depositar(valorDeposito);
+            System.out.printf("Saldo atual: R$ %.2f%n", conta.getSaldo());
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println("Erro: " + e.getMessage());
         }
-        return saldo;
     }
 
-    private static BigDecimal realizarSaque(Scanner scanner, BigDecimal saldo) {
+    private static void realizarSaque(Scanner scanner, ContaBancaria conta) {
 
         BigDecimal valorSaque = lerValor(scanner, "Digite o valor do saque: ");
 
         if (valorSaque == null) {
-            return saldo;
+            return;
         }
-        if (valorSaque.compareTo(BigDecimal.ZERO) <= 0) {
-            System.out.println("Valor de saque precisa ser maior que zero (0)");
-            System.out.printf("Saldo atual: R$ %.2f%n", saldo);
-        } else if (valorSaque.compareTo(saldo) > 0) {
-            System.out.println("Saldo insuficiente");
-            System.out.printf("Saldo atual: R$ %.2f%n", saldo);
-        } else {
-            saldo = saldo.subtract(valorSaque);
-            System.out.printf("Saldo atual: R$ %.2f%n", saldo);
+        try {
+            conta.sacar(valorSaque);
+            System.out.printf("Saldo atual: R$ %.2f%n", conta.getSaldo());
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println("Erro: " + e.getMessage());
         }
-        return saldo;
     }
 }
